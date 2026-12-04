@@ -4,10 +4,465 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miriam Peskowitz</title>
+
+    <title>Miriam Peskowitz | Author & Historian</title>
+
+    <meta name="description" content="Miriam Peskowitz is an author and historian exploring history, culture, gender, and the stories that shape our world.">
+
+    <style>
+        :root {
+            --paper: #f7f5ef;
+            --ink: #252821;
+            --muted: #77766e;
+            --accent: #9b654e;
+            --line: #dedbd1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 88%);
+            margin: auto;
+        }
+
+        /* Navigation */
+
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 23px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 60px;
+            padding: 90px 0;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 11px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(55px, 7vw, 88px);
+            font-weight: normal;
+            line-height: 1.04;
+            letter-spacing: -3px;
+        }
+
+        .hero-subtitle {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--accent);
+            margin: 24px 0;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .hero-art {
+            min-height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 45%,
+                #c8b9a0 0%,
+                #b6a187 35%,
+                #857966 70%,
+                #625c4f 100%);
+            border-radius: 48% 48% 3px 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-art::after {
+            content: "HISTORY  ·  CULTURE  ·  STORIES";
+            position: absolute;
+            bottom: 28px;
+            color: #f7f5ef;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .hero-art span {
+            font-family: Georgia, serif;
+            font-size: 100px;
+            color: rgba(255,255,255,0.75);
+            font-style: italic;
+        }
+
+        /* Sections */
+
+        section {
+            padding: 85px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            font-weight: normal;
+            line-height: 1.2;
+            margin-bottom: 28px;
+        }
+
+        .intro {
+            max-width: 740px;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            line-height: 1.65;
+        }
+
+        /* Books */
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            margin-top: 42px;
+        }
+
+        .book {
+            border-top: 2px solid var(--accent);
+            padding: 25px 0;
+        }
+
+        .book h3 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .book p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .book-type {
+            color: var(--accent);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        /* Current work */
+
+        .current-work {
+            background: #eeebe2;
+            padding: 75px;
+            margin-top: 35px;
+        }
+
+        .current-work h3 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            font-weight: normal;
+            max-width: 600px;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .current-work p {
+            max-width: 620px;
+            color: var(--muted);
+        }
+
+        /* About */
+
+        .about-content {
+            max-width: 720px;
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 35px 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Mobile */
+
+        @media (max-width: 700px) {
+            .nav-links {
+                gap: 12px;
+                font-size: 10px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 65px 0;
+                gap: 35px;
+            }
+
+            .hero-art {
+                min-height: 260px;
+            }
+
+            .book-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .current-work {
+                padding: 35px 25px;
+            }
+
+            h2 {
+                font-size: 34px;
+            }
+
+            footer .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Miriam Peskowitz</h1>
-    <p>Welcome </p>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a class="logo" href="#">Miriam Peskowitz</a>
+
+                <ul class="nav-links">
+                    <li><a href="#books">Books</a></li>
+                    <li><a href="#work">Current Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <div class="container">
+            <div class="hero">
+
+                <div>
+                    <p class="eyebrow">Author · Historian · Storyteller</p>
+
+                    <h1>Miriam<br>Peskowitz</h1>
+
+                    <p class="hero-subtitle">
+                        Stories, history, and the worlds between them.
+                    </p>
+
+                    <p class="hero-description">
+                        I write about history, culture, gender, and the
+                        complicated stories that shape how we understand
+                        ourselves and the world around us.
+                    </p>
+                </div>
+
+                <div class="hero-art">
+                    <span>M</span>
+                </div>
+
+            </div>
+        </div>
+
+        <section id="books">
+            <div class="container">
+
+                <p class="section-label">Selected writing</p>
+                <h2>Books</h2>
+
+                <p class="intro">
+                    Books that explore the worlds we inhabit,
+                    the histories we inherit, and the stories
+                    we tell about ourselves.
+                </p>
+
+                <div class="book-grid">
+
+                    <article class="book">
+                        <p class="book-type">Bestselling book</p>
+                        <h3>The Daring Book for Girls</h3>
+                        <p>
+                            A celebration of curiosity, adventure,
+                            independence, and the possibilities
+                            of being a girl.
+                        </p>
+                    </article>
+
+                    <article class="book">
+                        <p class="book-type">Nonfiction</p>
+                        <h3>Code Like a Girl</h3>
+                        <p>
+                            Exploring girls, technology, creativity,
+                            and the power of making things.
+                        </p>
+                    </article>
+
+                    <article class="book">
+                        <p class="book-type">History & scholarship</p>
+                        <h3>Academic Writing</h3>
+                        <p>
+                            Work on gender, religion, culture,
+                            and the ancient world.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="work">
+            <div class="container">
+
+                <p class="section-label">In progress</p>
+                <h2>Current Work</h2>
+
+                <div class="current-work">
+                    <p class="section-label">A new book</p>
+
+                    <h3>
+                        Queen Artemisia and the Father of History
+                    </h3>
+
+                    <p>
+                        A journey into the ancient Mediterranean,
+                        following the remarkable Queen Artemisia
+                        and Herodotus, the historian whose stories
+                        helped shape how we understand the past.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+
+                <p class="section-label">A little about me</p>
+                <h2>About Miriam</h2>
+
+                <div class="about-content">
+                    <p>
+                        I am an author and historian with a longstanding
+                        interest in the ancient world, the history
+                        of religion, gender, and the ways stories
+                        travel across time and cultures.
+                    </p>
+
+                    <p style="margin-top: 20px;">
+                        My writing moves between popular nonfiction
+                        and historical scholarship, bringing the past
+                        into conversation with the questions
+                        of the present.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+
+                <p class="section-label">Get in touch</p>
+                <h2>Contact</h2>
+
+                <p class="intro">
+                    For literary, speaking, and professional inquiries,
+                    please get in touch.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Miriam Peskowitz</p>
+            <p>Author · Historian</p>
+        </div>
+    </footer>
+
 </body>
 </html>
