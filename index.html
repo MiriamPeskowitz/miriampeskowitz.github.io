@@ -557,10 +557,41 @@
                 <p class="section-label">Get in touch</p>
                 <h2>Contact</h2>
 
-                <p class="intro">
-                    For literary, speaking, and professional inquiries,
-                    please message her via instagram at miriam27870. 
-                </p>
+                <section class="contact-form-section">
+                    <p>For literary, press, speaking inquiries, or to connect, 
+                        please send a note below—or message me on <a href="https://www.instagram.com/miriam27870/" target="_blank" rel="noopener noreferrer">Instagram, @ miriam27870</a>.</p>
+
+                    <form action="https://formspree.io/f/mljndlen" method="POST">
+                        <div>
+                        <label for="name">Name</label><br>
+                        <input type="text" id="name" name="name" required>
+                        </div>
+
+                        <div>
+                        <label for="email">Your Email</label><br>
+                        <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div>
+                        <label for="subject">Inquiry Type</label><br>
+                        <select id="subject" name="subject">
+                            <option value="Literary / Publishing">Literary / Publishing</option>
+                            <option value="Press / Media">Press / Media</option>
+                            <option value="Speaking / Events">Speaking / Events</option>
+                            <option value="General Reader Note">General Reader Note</option>
+                        </select>
+                        </div>
+
+                        <div>
+                        <label for="message">Message</label><br>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit">Send Message</button>
+                    </form>
+                    </section>
+
+
 
             </div>
         </section>
